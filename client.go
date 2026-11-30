@@ -120,7 +120,7 @@ type Client struct {
 	PreKeysUploaded   *exsync.Event
 
 	mediaConnCache *MediaConn
-	mediaConnLock  sync.Mutex
+	mediaConnLock  contextMutex
 
 	responseWaiters     map[string]chan<- *waBinary.Node
 	responseWaitersLock sync.Mutex
